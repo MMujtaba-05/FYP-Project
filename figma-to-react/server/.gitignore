@@ -1,0 +1,6 @@
+node_modules/
+.env
+uploads/*
+!uploads/.gitkeep
+# Real CC-licensed demo photos used by the seed script
+!uploads/seed/

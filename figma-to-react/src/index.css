@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base typography + page background from Tailwind brand tokens */
+@layer base {
+  body {
+    @apply font-sans bg-brand-bg text-ui-text antialiased;
+    /* Never let a stray wide element create sideways scrolling on phones */
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Grid items default to min-width:auto, so a wide table or long word inside a column would
+     stretch the whole column (and the page) past the screen. min-width:0 lets columns shrink and
+     the table's own overflow-x-auto wrapper scroll instead. */
+  .grid > * {
+    min-width: 0;
+  }
+
+  /* Long IDs, emails and addresses wrap instead of pushing layouts wider than the screen */
+  h1, h2, h3, h4, p, span, a, td, th, li {
+    overflow-wrap: break-word;
+  }
+
+  /* Touch devices: comfortable tap targets for the map controls and form controls */
+  @media (pointer: coarse) {
+    .leaflet-touch .leaflet-bar a {
+      width: 40px;
+      height: 40px;
+      line-height: 40px;
+    }
+    input[type='checkbox'],
+    input[type='radio'] {
+      min-width: 20px;
+      min-height: 20px;
+    }
+    select,
+    input:not([type='checkbox']):not([type='radio']),
+    textarea {
+      font-size: max(16px, 1em); /* stops iOS from zooming into a field on focus */
+    }
+  }
+}
+
+/* Horizontal scroller for tab/filter bars on small screens (no visible scrollbar) */
+@layer utilities {
+}
+
+@layer utilities {
+  /* Frosted panel used on auth hero stat cards */
+  .glass-panel {
+    @apply bg-white/20 backdrop-blur-md border border-white/30 shadow-lg;
+  }
+  
+  /* Subtle offset shadow for split-layout auth panels */
+}
+
+/* Leaflet: undo Tailwind preflight image sizing so map tiles render correctly */
+.leaflet-container img,
+.leaflet-pane img,
+.leaflet-tile {
+  max-width: none !important;
+  max-height: none !important;
+}
+.leaflet-container {
+  font-family: inherit;
+  background: #e5e9f0;
+}
+.leaflet-popup-content {
+  margin: 12px 14px;
+}
